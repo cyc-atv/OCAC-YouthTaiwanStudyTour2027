@@ -40,6 +40,11 @@ const IMPORTANCE_MARKS = {
   normal: null,
 }
 
+const STATUS_PREPARATION = 'PREPARATION'
+const STATUS_ON_SCHEDULE = 'ON_SCHEDULE'
+const STATUS_ENDED = 'ENDED'
+const STATUS_CANCELLED = 'CANCELLED'
+
 // ─── 工具 ────────────────────────────────────────────────
 
 /** 站內路徑加上 base（/OCAC-YouthTaiwanStudyTour2027/）；外部網址原樣回傳 */
@@ -122,8 +127,8 @@ const sessions = (rawData.dates ?? [])
       quota: str(d.quota),
       link: asset(str(d.link)),
       status,
-      isCancelled: status === 'CANCELLED',
-      isEnded: status === 'ENDED',
+      isCancelled: status === STATUS_CANCELLED,
+      isEnded: status === STATUS_ENDED,
     }
   })
   .sort((a, b) => Number(a.id) - Number(b.id))
