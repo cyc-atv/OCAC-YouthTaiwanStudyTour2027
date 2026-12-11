@@ -39,9 +39,9 @@ const gallery = computed(() => getGallery(props.session.id))
         <p class="m-0">本梯次已取消</p>
       </div>
       <template v-else>
-        <div v-if="session.link" class="d-flex justify-content-center">
+        <!-- <div v-if="session.link" class="d-flex justify-content-center">
           <a class="btn btn-primary btn-lg my-2" :href="session.link" target="_blank" rel="noopener">招生簡章看這裡！</a>
-        </div>
+        </div> -->
         <div v-if="session.isEnded" class="p-3 my-2 text-info-emphasis bg-info-subtle border border-info-subtle rounded-3">
           <p class="m-0">本梯次已成功結束，感謝各位學員參與。</p>
         </div>
